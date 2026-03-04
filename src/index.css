@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-romantic-pink: #fdf2f8;
+  --color-romantic-rose: #ffe4e6;
+  --color-romantic-lavender: #f3e8ff;
+  --color-romantic-gray: #f8fafc;
+  --color-romantic-text: #6b21a8;
+  --color-romantic-accent: #db2777;
+}
+
+body {
+  @apply bg-gradient-to-br from-romantic-pink via-romantic-rose to-romantic-lavender min-h-screen text-romantic-text font-sans antialiased overflow-x-hidden;
+}
+
+/* Custom scrollbar for better aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #fbcfe8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f9a8d4;
+}

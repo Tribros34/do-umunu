@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    # Nginx uygulamasını dışarıdan test etmek istersen portu açabilirsin (örn: 3000:80)
+    # Ama sadece Cloudflare Tunnels üzerinden yayınlanacaksa portu dışarı açmana gerek yok!
+    # ports:
+    #   - "3000:80"
+    restart: always
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: always
+    # Komut satırından çalıştırırken aldığın tokeni command kısmında belirtmelisin.
+    # --url kısmında "http://web:80" diyerek Nginx (web servisi) container'ı işaret edilir.
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    # VEYA tokeni environment olarak da verebilirsin (ikisi de çalışır):
+    # environment:
+    #   - TUNNEL_TOKEN=${TUNNEL_TOKEN}
